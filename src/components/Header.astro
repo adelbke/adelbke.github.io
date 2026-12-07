@@ -2,7 +2,7 @@
 import HeaderLink from "./HeaderLink.astro";
 ---
 
-<header class="flex flex-row justify-between items-center px-2 py-4 sm:px-4 border-b border-rule container mx-auto">
+<header class="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:justify-between sm:items-center border-b border-rule container mx-auto">
         <!-- Start -->
         <div class="flex flex-row flex-nowrap items-center justify-start">
             <h2 class="m-0 p-0 text-ink text-lg font-mono lowercase">
@@ -14,9 +14,9 @@ import HeaderLink from "./HeaderLink.astro";
         </div>
 
     <!-- End -->
-    <nav class="flex flex-row justify-between items-center gap-4 font-mono">
+    <nav class="flex flex-row self-end items-center gap-4 font-mono sm:self-auto">
         <HeaderLink class="block  text-muted" href="/">research</HeaderLink>
-        <HeaderLink class="block font-mono text-muted" href="/blog">work</HeaderLink>
+        <HeaderLink class="block font-mono text-muted" href="/work">work</HeaderLink>
         <HeaderLink class="block font-mono text-muted" href="/about">projects</HeaderLink>
 
         <!-- <div class="flex flex-row ml-2 sm:ml-6">

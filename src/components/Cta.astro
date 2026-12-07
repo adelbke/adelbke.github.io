@@ -1,0 +1,21 @@
+---
+export interface Props {
+  href: string;
+  primary?: boolean;
+}
+const { href, primary = false } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+
+<a
+  href={href}
+  rel={external ? "noopener" : undefined}
+  class:list={[
+    "cta inline-flex min-h-11 items-center justify-center rounded px-4 font-mono text-sm sm:justify-start",
+    primary
+      ? "bg-ink text-paper"
+      : "border-rule hover:border-muted text-ink border",
+  ]}
+>
+  <slot />
+</a>

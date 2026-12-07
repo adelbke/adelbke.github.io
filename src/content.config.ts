@@ -17,4 +17,18 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const experience = defineCollection({
+	// One Markdown file per job in `src/content/experience/`; the body is the description.
+	loader: glob({ base: './src/content/experience', pattern: '**/*.md' }),
+	schema: z.object({
+		// Kept as a string so ranges like "2019–2020" work; sorted lexicographically, newest first.
+		year: z.string(),
+		// Optional tie-breaker for entries with the same year (lower comes first).
+		order: z.number().optional(),
+		role: z.string(),
+		where: z.string(),
+		stack: z.array(z.string()).default([]),
+	}),
+});
+
+export const collections = { blog, experience };
