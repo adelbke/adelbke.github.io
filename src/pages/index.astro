@@ -1,59 +1,75 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import SkillsTable, {
+  type SkillCategory,
+} from "../components/SkillsTable.astro";
+import BaseLayout from "../layouts/baseLayout.astro";
+import HomeCard, { type CardData } from "../components/HomeCard.astro";
+import { Cards, Skills } from "../consts";
+export const sections: CardData[] = Cards;
+export const skills: SkillCategory[] = Skills;
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<BaseLayout>
+  <main class="container-main mx-auto">
+    <header class="mt-16 sm:mt-36">
+      <h1 class="font-serif text-2xl">Kamel Eddine Adel Bouhraoua</h1>
+      <p class="text-muted font-mono text-[0.8rem] leading-6">
+        Postdoctoral researcher, University of Padova
+      </p>
+    </header>
+    <p class="main-text mt-8">
+      This site is my CV and my workbench: my research, my years in web
+      development, and the projects I build on my own time.
+    </p>
+    <p class="main-text mt-6">
+      I build apps in <strong>TypeScript</strong>, with <strong>Angular</strong>{" "}
+      and <strong>Vue</strong>, write backends with <strong>NestJS</strong>, and
+      ship them with <strong>Docker</strong>. In research, I maintain research
+      infrastructure elements critical to biology reseach,{" "}
+      <strong>
+        <a href="https://apicuron.org">APICURON</a>
+      </strong>{" "}
+      &{" "}
+      <strong>
+        <a href="https://disprot.org">DisProt</a>
+      </strong>
+      .
+    </p>
+
+    <SkillsTable skills={skills} />
+    <nav aria-label="Site sections" class="w-full">
+      <ul class="flex w-full flex-row justify-between">
+        {sections.map((cardData) => (
+          <li class="border-rule flex-1 not-last:border-r">
+            <HomeCard cardData={cardData} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+</BaseLayout>
+
+<style>
+  @reference "../styles/global.css";
+  .container-main {
+    width: 90%;
+    @media (width >= 40rem /* 640px */) {
+      max-width: 36rem /* 640px */;
+    }
+    @media (width >= 48rem /* 768px */) {
+      max-width: 40rem /* 768px */;
+    }
+    @media (width >= 64rem /* 1024px */) {
+      max-width: 48rem /* 1024px */;
+    }
+    @media (width >= 80rem /* 1280px */) {
+      max-width: 64rem /* 1280px */;
+    }
+    @media (width >= 96rem /* 1536px */) {
+      max-width: 80rem /* 1536px */;
+    }
+  }
+  .main-text {
+    @apply font-serif text-lg;
+  }
+</style>

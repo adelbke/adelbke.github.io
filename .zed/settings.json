@@ -1,0 +1,50 @@
+// Folder-specific settings
+//
+// For a full list of overridable settings, and general information on folder-specific settings,
+// see the documentation: https://zed.dev/docs/configuring-zed#settings-files
+{
+  "file_types": { "HTML": ["html"] },
+  "enable_language_server": true,
+  "prettier": {
+    "allowed": true,
+  },
+  "languages": {
+    "Astro": {
+      "language_servers": [
+        "astro-language-server",
+        "tailwindcss-language-server",
+        "...",
+      ],
+      "formatter": "prettier",
+      "format_on_save": "off"
+    },
+    "TypeScript": {
+      "language_servers": ["!angular", "..."],
+    },
+    "HTML": {
+      "language_servers": ["!angular", "..."],
+    },
+    "Angular": {
+      "language_servers": ["!angular", "..."],
+    },
+  },
+  "lsp": {
+    "astro-language-server": {
+      "initialization_options": {
+        "typescript": { "tsdk": "node_modules/typescript/lib" },
+      },
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "includeLanguages": {
+          "astro": "html",
+        },
+      },
+    },
+    "vscode-css-language-server": {
+      "settings": {
+        "css": { "lint": { "unknownAtRules": "ignore" } },
+      },
+    },
+  },
+}

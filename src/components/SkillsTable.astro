@@ -1,0 +1,46 @@
+---
+const data: { category: string; skills: string[] }[] = [
+  {
+    category: "web",
+    skills: ["TypeScript", "Vue / Nuxt", "Laravel", "GraphQL"],
+  },
+  {
+    category: "backend",
+    skills: ["Python", "Django", "databases"],
+  },
+  {
+    category: "infra",
+    skills: ["Docker", "NGINX"],
+  },
+  {
+    category: "research",
+    skills: ["bioinformatics", "scientific writing"],
+  },
+];
+export interface SkillCategory {
+  category: string;
+  skills: string[];
+}
+export interface Props {
+  skills: SkillCategory[];
+}
+---
+
+<table class="w-full border-collapse font-mono text-sm my-2 sm:my-6">
+  <caption class="caption-top mb-5 text-left text-[13px] tracking-[0.04em] text-muted">
+    skills
+  </caption>
+  <tbody>
+    {data.map((category) => (
+      <tr class="border-t border-rule">
+        <th
+          scope="row"
+          class="w-1/4 py-3.5 pr-8 text-left align-top font-normal text-muted"
+        >
+          {category.category}
+        </th>
+        <td class="py-3.5 align-top">{category.skills.join(", ")}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

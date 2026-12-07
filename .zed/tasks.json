@@ -1,0 +1,8 @@
+[
+  {
+    "label": "astro sync",
+    "command": "yarn astro sync",
+    "use_new_terminal": false,
+    "reveal": "never"
+  }
+]

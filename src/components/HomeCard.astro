@@ -1,0 +1,18 @@
+---
+export interface CardData {
+  title: string;
+  href: string;
+  hook: string;
+}
+export interface Props {
+  cardData: CardData;
+}
+const { cardData } = Astro.props;
+---
+
+<a href={cardData.href} class="flex h-full flex-col items-start p-2 sm:px-8">
+  <span class="text-accent font-mono text-sm pb-2">
+    {cardData.title}
+  </span>
+  <p class="text-lg leading-tight max-w-36">{cardData.hook}</p>
+</a>
