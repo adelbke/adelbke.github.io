@@ -10,9 +10,12 @@ export interface Props {
 const { cardData } = Astro.props;
 ---
 
-<a href={cardData.href} class="flex h-full flex-col items-start p-2 sm:px-8">
-  <span class="text-accent font-mono text-sm pb-2">
+<a
+  href={cardData.href}
+  class="group flex h-full flex-col items-start p-2 sm:px-8"
+>
+  <h2 class="text-accent pb-2 font-mono text-sm underline-offset-4 group-hover:underline group-focus-visible:underline">
     {cardData.title}
-  </span>
-  <p class="text-lg leading-tight max-w-36">{cardData.hook}</p>
+  </h2>
+  <p class="max-w-36 text-lg leading-tight">{cardData.hook}</p>
 </a>

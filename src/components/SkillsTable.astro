@@ -1,22 +1,4 @@
 ---
-const data: { category: string; skills: string[] }[] = [
-  {
-    category: "web",
-    skills: ["TypeScript", "Vue / Nuxt", "Laravel", "GraphQL"],
-  },
-  {
-    category: "backend",
-    skills: ["Python", "Django", "databases"],
-  },
-  {
-    category: "infra",
-    skills: ["Docker", "NGINX"],
-  },
-  {
-    category: "research",
-    skills: ["bioinformatics", "scientific writing"],
-  },
-];
 export interface SkillCategory {
   category: string;
   skills: string[];
@@ -24,22 +6,37 @@ export interface SkillCategory {
 export interface Props {
   skills: SkillCategory[];
 }
+const { skills } = Astro.props;
 ---
 
-<table class="w-full border-collapse font-mono text-sm my-2 sm:my-6">
-  <caption class="caption-top mb-5 text-left text-[13px] tracking-[0.04em] text-muted">
-    skills
+<table class="my-2 w-full border-collapse font-mono text-sm sm:my-6">
+  <caption class="text-muted mb-5 caption-top text-left text-[13px] tracking-[0.04em]">
+    <h2>skills</h2>
   </caption>
+  <thead class="sr-only">
+    <tr>
+      <th scope="col">Category</th>
+      <th scope="col">Skills</th>
+    </tr>
+  </thead>
   <tbody>
-    {data.map((category) => (
-      <tr class="border-t border-rule">
+    {skills.map((item) => (
+      <tr class="border-rule border-t">
         <th
           scope="row"
-          class="w-1/4 py-3.5 pr-8 text-left align-top font-normal text-muted"
+          class="text-muted w-1/4 py-3.5 pr-8 text-left align-top font-normal"
         >
-          {category.category}
+          {item.category}
         </th>
-        <td class="py-3.5 align-top">{category.skills.join(", ")}</td>
+        <td class="py-3.5 align-top">
+          <ul class="inline">
+            {item.skills.map((skill, index) => (
+              <li class="inline">
+                {`${skill}${index < item.skills.length - 1 ? ", " : ""}`}
+              </li>
+            ))}
+          </ul>
+        </td>
       </tr>
     ))}
   </tbody>
