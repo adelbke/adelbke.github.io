@@ -15,7 +15,7 @@ export const Cards: CardData[] = [
   {
     title: "/work",
     href: "/work",
-    hook: "Web development, 2018–2020",
+    hook: "Development & Software Engineering",
   },
   {
     title: "/projects",
