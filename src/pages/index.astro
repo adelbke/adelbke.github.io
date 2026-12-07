@@ -5,38 +5,51 @@ import SkillsTable, {
 import BaseLayout from "../layouts/baseLayout.astro";
 import HomeCard, { type CardData } from "../components/HomeCard.astro";
 import { Cards, Skills } from "../consts";
-export const sections: CardData[] = Cards;
-export const skills: SkillCategory[] = Skills;
+const sections: CardData[] = Cards;
+const skills: SkillCategory[] = Skills;
 ---
 
 <BaseLayout>
   <main class="container-main mx-auto">
-    <header class="mt-16 sm:mt-36">
-      <h1 class="font-serif text-2xl">Kamel Eddine Adel Bouhraoua</h1>
-      <p class="text-muted font-mono text-[0.8rem] leading-6">
-        Postdoctoral researcher, University of Padova
+    <section aria-labelledby="intro-heading" class="mt-16 sm:mt-36">
+      <header>
+        <hgroup>
+          <h1 id="intro-heading" class="font-serif text-2xl">
+            Kamel Eddine Adel Bouhraoua
+          </h1>
+          <p class="text-muted font-mono text-[0.8rem] leading-6">
+            Postdoctoral researcher, University of Padova
+          </p>
+        </hgroup>
+      </header>
+      <p class="main-text mt-8">
+        This site is my CV and my workbench: my research, my years in web
+        development, and the projects I build on my own time.
       </p>
-    </header>
-    <p class="main-text mt-8">
-      This site is my CV and my workbench: my research, my years in web
-      development, and the projects I build on my own time.
-    </p>
-    <p class="main-text mt-6">
-      I build apps in <strong>TypeScript</strong>, with <strong>Angular</strong>{" "}
-      and <strong>Vue</strong>, write backends with <strong>NestJS</strong>, and
-      ship them with <strong>Docker</strong>. In research, I maintain research
-      infrastructure elements critical to biology reseach,{" "}
-      <strong>
-        <a href="https://apicuron.org">APICURON</a>
-      </strong>{" "}
-      &{" "}
-      <strong>
-        <a href="https://disprot.org">DisProt</a>
-      </strong>
-      .
-    </p>
+      <p class="main-text mt-6">
+        I build apps in <strong>TypeScript</strong>, with{" "}
+        <strong>Angular</strong> and <strong>Vue</strong>, write backends with{" "}
+        <strong>NestJS</strong>, and ship them with <strong>Docker</strong>. In
+        research, I maintain research infrastructure elements critical to
+        biology research,{" "}
+        <strong><a
+          href="https://apicuron.org"
+          rel="external"
+          class="text-accent underline-offset-4 hover:underline focus-visible:underline"
+        >APICURON</a></strong>{" "}
+        &amp;{" "}
+        <strong><a
+          href="https://disprot.org"
+          rel="external"
+          class="text-accent underline-offset-4 hover:underline focus-visible:underline"
+        >DisProt</a></strong>.
+      </p>
+    </section>
 
-    <SkillsTable skills={skills} />
+    <section aria-label="Skills">
+      <SkillsTable skills={skills} />
+    </section>
+
     <nav aria-label="Site sections" class="w-full">
       <ul class="flex w-full flex-row justify-between">
         {sections.map((cardData) => (
