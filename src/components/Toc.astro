@@ -1,0 +1,59 @@
+---
+import type { MarkdownHeading } from "astro";
+
+export interface Props {
+  headings?: MarkdownHeading[];
+  /** "sidebar": sticky desktop nav. "collapsible": <details> menu below lg. */
+  variant: "sidebar" | "collapsible";
+}
+const { headings = [], variant } = Astro.props;
+---
+
+{
+  headings.length > 0 &&
+    (variant === "sidebar" ? (
+      <nav aria-label="On this page" class="sticky top-8">
+        <p class="text-muted mb-4 font-mono text-xs tracking-wide">contents</p>
+        <ol class="flex flex-col gap-1">
+          {headings.map((heading, index) => (
+            <li>
+              <a
+                href={`#${heading.slug}`}
+                data-toc-link
+                class="group text-muted hover:text-ink aria-current:text-ink flex items-center gap-3 py-1.5"
+              >
+                <span class="font-mono text-xs">§{index + 1}</span>
+                <span class="text-base">{heading.text}</span>
+                <span
+                  class="cursor-block opacity-0 group-aria-current:opacity-100"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    ) : (
+      <details data-toc-menu class="border-rule mt-10 border-y lg:hidden">
+        <summary class="text-muted hover:text-ink cursor-pointer py-3 font-mono text-xs">
+          on this page
+        </summary>
+        <nav aria-label="On this page">
+          <ol class="flex flex-col pb-3">
+            {headings.map((heading, index) => (
+              <li>
+                <a
+                  href={`#${heading.slug}`}
+                  data-toc-link
+                  class="aria-current:text-accent flex items-baseline gap-3 py-2"
+                >
+                  <span class="text-muted font-mono text-xs">§{index + 1}</span>
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    ))
+}

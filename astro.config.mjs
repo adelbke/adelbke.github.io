@@ -4,7 +4,8 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders, memoryCache } from "astro/config";
-
+import { rehypeHeadingIds } from "@astrojs/markdown-remark";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
 // https://astro.build/config
 export default defineConfig({
   site: "https://example.com",
@@ -159,6 +160,12 @@ export default defineConfig({
       tailwindcss({
         optimize: true,
       }),
+    ],
+  },
+  markdown: {
+    rehypePlugins: [
+      rehypeHeadingIds, // add the ids first, so the plugin has something to link to
+      [rehypeAutolinkHeadings, { behavior: "wrap" }],
     ],
   },
 });

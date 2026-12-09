@@ -1,11 +1,13 @@
 ---
 eyebrow: "§ work"
 title: Work
+toc: true
 ---
 
 import Cta from "../../components/Cta.astro";
 import CtaGroup from "../../components/CtaGroup.astro";
 import ExperienceList from "../../components/ExperienceList.astro";
+import Toc from "../../components/Toc.astro";
 
 Before research, I built web platforms for companies in Algeria: backends, databases and the sites their customers saw.
 
@@ -13,6 +15,8 @@ Before research, I built web platforms for companies in Algeria: backends, datab
   <Cta href="#" primary>Download CV (PDF)</Cta>
   <Cta href="https://github.com/adelbke">github.com/adelbke</Cta>
 </CtaGroup>
+
+<Toc variant="collapsible" headings={props.toc} />
 
 ## experience
 

@@ -1,38 +1,116 @@
 ---
 /**
  * Generic page template for markdown/MDX content.
+ * Pass the whole MDX module: `import * as page from "…/x.mdx"; <MarkdownPage page={page} />`.
+ * Frontmatter: `title`, optional `eyebrow`, optional `toc: true` (table of contents
+ * built from the page's `##` headings; the content receives it as `props.toc`).
  * Styles plain markdown output (paragraphs, h2 section labels, tables)
  * to match the site design. Tables are expected to be two columns
  * (label | values) and look like the home page skills table.
  */
+import type { MDXInstance } from "astro";
 import BaseLayout from "./baseLayout.astro";
+import Toc from "../components/Toc.astro";
 
-export interface Props {
+export interface Frontmatter {
   title: string;
   eyebrow?: string;
+  toc?: boolean;
 }
-const { title, eyebrow } = Astro.props;
+export interface Props {
+  /** The imported MDX module (`import * as page from "…/x.mdx"`). */
+  page: Pick<MDXInstance<Record<string, any>>, "frontmatter" | "getHeadings" | "Content">;
+}
+const { page } = Astro.props;
+const { title, eyebrow } = page.frontmatter as Frontmatter;
+const toc = page.frontmatter.toc
+  ? page.getHeadings().filter((heading) => heading.depth === 2)
+  : undefined;
+const hasToc = !!toc?.length;
+const { Content } = page;
 ---
 
 <BaseLayout>
   <main class="container mx-auto px-4 pt-10 pb-16 sm:pt-24 lg:pt-32">
-    <div class="mx-auto max-w-2xl">
+    <div
+      class:list={[
+        "mx-auto max-w-2xl",
+        hasToc && "lg:flex lg:max-w-5xl lg:gap-16",
+      ]}
+    >
       {
-        eyebrow && (
-          <p class="text-muted mb-5 font-mono text-xs tracking-wide">
-            {eyebrow}
-          </p>
+        hasToc && (
+          <aside class="hidden w-48 shrink-0 lg:block">
+            <Toc variant="sidebar" headings={toc} />
+          </aside>
         )
       }
-      <h1 class="text-4xl leading-tight font-normal tracking-tight sm:text-5xl">
-        {title}
-      </h1>
-      <div class="prose-page">
-        <slot />
+      <div class="max-w-2xl min-w-0 flex-1">
+        {
+          eyebrow && (
+            <p class="text-muted mb-5 font-mono text-xs tracking-wide">
+              {eyebrow}
+            </p>
+          )
+        }
+        <h1 class="text-4xl leading-tight font-normal tracking-tight sm:text-5xl">
+          {title}
+        </h1>
+        <div class="prose-page">
+          <Content toc={toc} />
+        </div>
       </div>
     </div>
   </main>
 </BaseLayout>
+
+<script>
+  // Scroll-spy: mark the TOC links of the section currently in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
+  if (links.length > 0) {
+    const ids = [...new Set(links.map((link) => link.hash.slice(1)))];
+    const headings = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const update = () => {
+      const threshold = window.innerHeight / 4;
+      let current = headings[0]?.id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= threshold) current = heading.id;
+      }
+      // At the bottom of the page the last sections may never reach the threshold.
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom && headings.length > 0) current = headings[headings.length - 1].id;
+      for (const link of links) {
+        link.setAttribute("aria-current", String(link.hash === `#${current}`));
+      }
+    };
+
+    let scheduled = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+          scheduled = false;
+          update();
+        });
+      },
+      { passive: true },
+    );
+    update();
+
+    // Close the collapsible menu after picking a section.
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>("[data-toc-menu]")) {
+      menu.addEventListener("click", (event) => {
+        if ((event.target as Element).closest("a")) menu.open = false;
+      });
+    }
+  }
+</script>
 
 <style>
   @reference "../styles/global.css";
@@ -50,7 +128,7 @@ const { title, eyebrow } = Astro.props;
 
   /* Section labels */
   .prose-page :global(h2) {
-    @apply text-muted mt-12 mb-5 font-mono text-xs font-normal tracking-wide sm:mt-20;
+    @apply text-muted mt-12 mb-5 scroll-mt-8 font-mono text-xs font-normal tracking-wide sm:mt-20;
   }
 
   /* Tables (label | values), styled like SkillsTable */
@@ -68,5 +146,9 @@ const { title, eyebrow } = Astro.props;
   }
   .prose-page :global(td:first-child) {
     @apply text-muted w-1/4 pr-6 sm:pr-8;
+  }
+
+  .prose-page :global(h2) {
+      @apply text-lg capitalize hover:text-accent
   }
 </style>

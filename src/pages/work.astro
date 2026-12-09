@@ -1,8 +1,6 @@
 ---
 import MarkdownPage from "../layouts/MarkdownPage.astro";
-import { Content, frontmatter } from "../content/pages/work.mdx";
+import * as page from "../content/pages/work.mdx";
 ---
 
-<MarkdownPage title={frontmatter.title} eyebrow={frontmatter.eyebrow}>
-  <Content />
-</MarkdownPage>
+<MarkdownPage page={page} />
