@@ -1,0 +1,6 @@
+---
+import Timeline from "./Timeline.astro";
+import { markdownTimeline } from "../lib/timeline";
+---
+
+<Timeline items={await markdownTimeline("education")} />

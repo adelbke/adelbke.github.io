@@ -1,7 +1,7 @@
 ---
 year: "2019"
 role: Freelance Web Developer
-where: NewMobOffice · Blida
+where: NewMobOffice / Algeria
 stack: [Nuxt.js, Node.js, Headless CMS, Jamstack]
 ---
 

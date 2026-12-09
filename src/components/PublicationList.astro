@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import Timeline, { type TimelineItem } from "./Timeline.astro";
+
+/** Zenodo record IDs to hide (near-duplicates). */
+const EXCLUDED_IDS = [
+  "14017751", // older duplicate of "ELIXIR-STEERS M3.1 … decided" (14018210)
+];
+const MAX_AUTHORS = 3;
+const MAX_KEYWORDS = 3;
+/** How many publications are visible before the "show more" toggle. */
+const VISIBLE = 5;
+
+/** "Bouhraoua, Kamel Eddine Adel" → "Bouhraoua, K. E. A." */
+const shortName = (name: string) => {
+  const [family, given] = name.split(",").map((part) => part.trim());
+  if (!given) return name;
+  const initials = given
+    .split(/\s+/)
+    .map((word) => `${word[0]}.`)
+    .join(" ");
+  return `${family}, ${initials}`;
+};
+
+const truncate = (list: string[], max: number) =>
+  list.length > max ? [...list.slice(0, max), `+${list.length - max}`] : list;
+
+const records = (await getCollection("zenodo"))
+  .filter((record) => !EXCLUDED_IDS.includes(record.id))
+  .sort(
+    (a, b) =>
+      b.data.metadata.publication_date.localeCompare(
+        a.data.metadata.publication_date,
+      ) || b.id.localeCompare(a.id),
+  );
+
+const items: TimelineItem[] = records.map(({ id, data }) => {
+  const { creators, keywords, resource_type, publication_date } = data.metadata;
+  const authors = creators.slice(0, MAX_AUTHORS).map((c) => shortName(c.name));
+  const others = creators.length - authors.length;
+  return {
+    key: id,
+    year: publication_date.slice(0, 4),
+    title: data.title,
+    href: data.links.doi,
+    meta: `${resource_type.title} · ${data.doi}`,
+    byline:
+      authors.join(", ") +
+      (others > 0 ? ` + ${others} other${others > 1 ? "s" : ""}` : ""),
+    tags: truncate(keywords, MAX_KEYWORDS),
+  };
+});
+const visible = items.slice(0, VISIBLE);
+const hidden = items.slice(VISIBLE);
+---
+
+<Timeline items={visible} />
+{
+  hidden.length > 0 && (
+    <details class="group">
+      <summary class="border-rule text-muted hover:text-ink flex min-h-11 cursor-pointer list-none items-center border-t font-mono text-xs [&::-webkit-details-marker]:hidden">
+        <span class="group-open:hidden">+ {hidden.length} more publications</span>
+        <span class="hidden group-open:inline">− show fewer</span>
+      </summary>
+      <Timeline items={hidden} />
+    </details>
+  )
+}
