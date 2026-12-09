@@ -29,5 +29,6 @@
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",
     "typescript": "^6"
-  }
+  },
+  "packageManager": "yarn@4.19.0"
 }
