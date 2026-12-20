@@ -90,4 +90,27 @@ const zenodo = defineCollection({
   }),
 });
 
-export const collections = { blog, experience, education, zenodo };
+const projects = defineCollection({
+  // One Markdown file per project in `src/content/projects/`; the body is the description.
+  loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
+  schema: z.object({
+    name: z.string(),
+    // Section the project appears in on /projects; add values here for new sections.
+    kind: z.enum(["platform", "package"]),
+    // Free text ("2023 – now", "2024"); sorted lexicographically, newest first.
+    year: z.string(),
+    // Optional tie-breaker for entries with the same year (lower comes first).
+    order: z.number().optional(),
+    // Where the title links: the live site, or the npm page for packages.
+    href: z.url(),
+    // e.g. "Lead developer"; falls back to the link's hostname.
+    role: z.string().optional(),
+    // Extra links shown next to the role, e.g. GitHub.
+    links: z
+      .array(z.object({ label: z.string(), href: z.url() }))
+      .default([]),
+    stack: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { blog, experience, education, zenodo, projects };

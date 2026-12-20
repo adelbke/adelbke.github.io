@@ -9,6 +9,8 @@ export interface TimelineItem {
   href?: string;
   /** Muted mono line under the title; the year is appended below `lg`. */
   meta: string;
+  /** Extra links appended to the meta line (e.g. GitHub). */
+  links?: { label: string; href: string }[];
   /** Optional extra muted line (e.g. authors). */
   byline?: string;
   /** Small mono tag row (stack, keywords). */
@@ -24,7 +26,7 @@ const { items } = Astro.props;
 
 <ol>
   {
-    items.map(({ key, year, title, href, meta, byline, tags = [], Content }) => (
+    items.map(({ key, year, title, href, meta, links = [], byline, tags = [], Content }) => (
       <li
         data-key={key}
         class="border-rule border-t py-5 sm:py-7 lg:grid lg:grid-cols-4 lg:gap-x-8"
@@ -47,6 +49,18 @@ const { items } = Astro.props;
           </h3>
           <p class="text-muted font-mono text-xs break-words">
             {meta}
+            {links.map((link) => (
+              <>
+                {" · "}
+                <a
+                  href={link.href}
+                  rel="noopener"
+                  class="text-accent underline underline-offset-4 hover:decoration-2"
+                >
+                  {link.label}
+                </a>
+              </>
+            ))}
             {/* Phone/tablet: year joins the meta line */}
             <span class="lg:hidden"> · {year}</span>
           </p>

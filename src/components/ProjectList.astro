@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from "astro:content";
+import Timeline, { type TimelineItem } from "./Timeline.astro";
+import { byYearDesc } from "../lib/timeline";
+
+export interface Props {
+  kind: "platform" | "package";
+}
+const { kind } = Astro.props;
+
+const entries = (
+  await getCollection("projects", (entry) => entry.data.kind === kind)
+).sort(byYearDesc);
+
+const items: TimelineItem[] = await Promise.all(
+  entries.map(async (entry) => ({
+    key: entry.id,
+    year: entry.data.year,
+    title: entry.data.name,
+    href: entry.data.href,
+    meta: entry.data.role ?? new URL(entry.data.href).hostname,
+    links: entry.data.links,
+    tags: entry.data.stack,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<Timeline items={items} />
