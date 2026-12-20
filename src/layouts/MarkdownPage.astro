@@ -122,8 +122,13 @@ const { Content } = page;
   .prose-page :global(> p:first-child) {
     @apply mt-7 sm:text-xl;
   }
-  .prose-page :global(a:not(.cta)) {
+  /* Links written in markdown only: not heading self-links, and not links
+     rendered by components (those carry their own classes). */
+  .prose-page :global(:not(h1, h2, h3, h4) > a:not([class])) {
     @apply text-accent underline underline-offset-4 hover:decoration-2;
+  }
+  .prose-page :global(code) {
+    @apply font-mono text-sm;
   }
 
   /* Section labels */
