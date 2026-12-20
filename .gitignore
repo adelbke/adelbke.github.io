@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# yarn (berry): local install cache, not meant for version control
+.yarn/install-state.gz
