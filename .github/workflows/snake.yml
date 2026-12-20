@@ -1,0 +1,33 @@
+# Draws the contribution grid (with a snake) for the profile README.
+# The SVGs go to the `output` branch, so master only gets this workflow file.
+name: Generate contribution snake
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # daily
+  workflow_dispatch: # run it by hand from the Actions tab
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          # Site palette: empty dot, then 4 activity levels, then the snake.
+          outputs: |
+            snake/github-snake.svg?color_dots=#e2ded3,#a7d8d0,#5ec4b6,#14a094,#0f766e&color_snake=#1a1a18
+            snake/github-snake-dark.svg?color_dots=#2c2f31,#1b4f4a,#14a094,#5ec4b6,#a7e8de&color_snake=#eceae4
+
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: snake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
