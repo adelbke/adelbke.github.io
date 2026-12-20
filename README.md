@@ -71,7 +71,7 @@ I'm Kamel Eddine Adel Bouhraoua, a postdoctoral researcher at the BioComputingUP
 ## GitHub activity
 
 <p align="center">
-  <img alt="Adel's GitHub streak" src="https://streak-stats.demolab.com?user=adelbke&disable_animations=true&hide_border=true&background=00000000&ring=14A094&fire=14A094&currStrkNum=14A094&currStrkLabel=14A094&sideNums=14A094&sideLabels=8B8A85&dates=8B8A85&stroke=8B8A85" />
+  <img alt="Adel's GitHub streak" src="https://streak-stats.demolab.com?user=adelbke&timezone=Europe/Rome&disable_animations=true&hide_border=true&background=00000000&ring=14A094&fire=14A094&currStreakNum=14A094&currStreakLabel=14A094&sideNums=14A094&sideLabels=8B8A85&dates=8B8A85&stroke=8B8A85" />
 </p>
 
 <p align="center">
