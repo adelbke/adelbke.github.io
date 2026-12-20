@@ -11,7 +11,7 @@
   <a href="mailto:adelbouhraoua23@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-adelbouhraoua23%40gmail.com-8B8A85?style=flat-square&logo=gmail&logoColor=white" /></a>
 </p>
 
-I'm Kamel Eddine Adel Bouhraoua, a postdoctoral researcher at the BioComputingUP lab, University of Padova. I build full-stack web platforms for life-science research, mainly **[DisProt](https://disprot.org)**, the main manually curated database of intrinsically disordered proteins, and **[APICURON](https://apicuron.org)**, which turns data curation, research software and training into measurable credit. Along the way I publish the NestJS packages that grew out of them.
+I'm Kamel Eddine Adel Bouhraoua, a postdoctoral researcher at the BioComputingUP lab, University of Padova. I build full-stack web platforms for life-science research, Along the way I publish the NestJS packages that grew out of them.
 
 ## Open-source projects
 
