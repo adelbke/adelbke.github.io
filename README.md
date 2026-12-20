@@ -71,7 +71,11 @@ I'm Kamel Eddine Adel Bouhraoua, a postdoctoral researcher at the BioComputingUP
 ## GitHub activity
 
 <p align="center">
-  <img alt="Adel's GitHub streak" src="https://streak-stats.demolab.com?user=adelbke&disable_animations=true&hide_border=true&background=00000000&ring=14A094&fire=14A094&currStrkNum=14A094&sideNums=8B8A85&currStrkLabel=14A094&sideLabels=8B8A85&dates=8B8A85&stroke=8B8A85" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=adelbke&disable_animations=true&hide_border=true&background=00000000&ring=5EC4B6&fire=5EC4B6&currStrkNum=5EC4B6&currStrkLabel=5EC4B6&sideNums=ECEAE4&sideLabels=A4A29C&dates=A4A29C&stroke=2C2F31" />
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=adelbke&disable_animations=true&hide_border=true&background=00000000&ring=0F766E&fire=0F766E&currStrkNum=0F766E&currStrkLabel=0F766E&sideNums=1A1A18&sideLabels=5C5A55&dates=5C5A55&stroke=E2DED3" />
+    <img alt="Adel's GitHub streak" src="https://streak-stats.demolab.com?user=adelbke&disable_animations=true&hide_border=true&background=00000000&ring=0F766E&fire=0F766E&currStrkNum=0F766E&currStrkLabel=0F766E&sideNums=1A1A18&sideLabels=5C5A55&dates=5C5A55&stroke=E2DED3" />
+  </picture>
 </p>
 
 <p align="center">
