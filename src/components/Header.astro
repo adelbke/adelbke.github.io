@@ -1,27 +1,41 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <header class="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:justify-between sm:items-center border-b border-rule container mx-auto">
-        <!-- Start -->
-        <div class="flex flex-row flex-nowrap items-center justify-start">
-            <h2 class="m-0 p-0 text-ink text-lg font-mono lowercase">
-                <a href="/" class="">
-                    ~/adel
-                </a>
-            </h2>
-            <span class="cursor-block motion-safe:animate-blink"></span>
-        </div>
+  <!-- Start -->
+  <div class="flex flex-row flex-nowrap items-center justify-start">
+    <h2 class="m-0 p-0 text-ink text-lg font-mono lowercase">
+      <a href="/" class="">
+        adel<span class="text-muted">:~$</span>
+      </a>
+    </h2>
+    <span class="cursor-block motion-safe:animate-blink"></span>
+  </div>
 
-    <!-- End -->
-    <nav class="flex flex-row self-end items-center gap-4 font-mono sm:self-auto">
-        <HeaderLink class="block  text-muted" href="/research">research</HeaderLink>
-        <HeaderLink class="block font-mono text-muted" href="/work">work</HeaderLink>
-        <HeaderLink class="block font-mono text-muted" href="/projects">projects</HeaderLink>
+  <!-- End -->
+  <nav class="flex flex-row self-end items-center gap-4 font-mono text-muted sm:self-auto">
+    <HeaderLink class="block " href="/research">
+      research
+    </HeaderLink>
+    <HeaderLink class="block " href="/work">
+      work
+    </HeaderLink>
+    <HeaderLink class="block " href="/projects">
+      projects
+    </HeaderLink>
+    <ThemeToggle />
 
-        <!-- <div class="flex flex-row ml-2 sm:ml-6">
+    <!-- <div class="flex flex-row ml-2 sm:ml-6">
             <button class="uppercase text-ink bg-soft p-2" aria-pressed="true">en</button>
             <button class="uppercase text-muted bg-transparent p-2" aria-pressed="false">fr</button>
         </div> -->
-    </nav>
+  </nav>
 </header>
+<style>
+@reference "../styles/global.css";
+a.active {
+    @apply text-accent;
+}
+</style>

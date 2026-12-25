@@ -1,0 +1,31 @@
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle dark mode"
+  title="Toggle dark mode"
+  class="hover:text-ink -m-2 cursor-pointer p-2"
+>
+  <svg class="size-4" viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  // Listens on document, so it keeps working after ClientRouter swaps the header.
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest("[data-theme-toggle]")) return;
+
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    const next = (root.dataset.theme ?? system) === "dark" ? "light" : "dark";
+
+    // Back on the system theme: drop the override, so the site follows it again.
+    if (next === system) delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try {
+      if (next === system) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
+    } catch {} // storage blocked: the choice lasts until the next page
+  });
+</script>

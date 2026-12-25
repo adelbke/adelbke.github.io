@@ -30,26 +30,24 @@
   --ease-snappy: cubic-bezier(0.2, 0, 0, 1);*/
 /* ... */
 /*}*/
+/* light-dark(light, dark) follows color-scheme: the system setting by default,
+   or the visitor's choice when ThemeToggle has set data-theme. */
 :root {
-  --paper: #faf8f3; /* page background */
-  --ink: #1a1a18; /* main text */
-  --muted: #5c5a55; /* secondary text, meta, inactive tabs */
-  --rule: #e2ded3; /* hairlines, borders */
-  --soft: #f2efe7; /* subtle fills (active EN/FR pill) */
-  --accent: #0f766e; /* teal: links, cursor, active tab */
+  color-scheme: light dark;
+
+  --paper: light-dark(#faf8f3, #141617); /* page background */
+  --ink: light-dark(#1a1a18, #eceae4); /* main text */
+  --muted: light-dark(#5c5a55, #a4a29c); /* secondary text, meta, inactive tabs */
+  --rule: light-dark(#e2ded3, #2c2f31); /* hairlines, borders */
+  --soft: light-dark(#f2efe7, #1c1f20); /* subtle fills (active EN/FR pill) */
+  --accent: light-dark(#0f766e, #5ec4b6); /* teal: links, cursor, active tab */
   --accent-dark: #5ec4b6; /* Accent Dark */
-
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #141617;
-    --ink: #eceae4;
-    --muted: #a4a29c;
-    --rule: #2c2f31;
-    --soft: #1c1f20;
-    --accent: #5ec4b6;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 /* Expose them as Tailwind utilities */
@@ -96,4 +94,32 @@
   vertical-align: -0.18em;
   margin-left: 2px;
   background-color: var(--color-accent-dark);
+}
+
+/* Active nav underline: slides between links on view transitions */
+@utility nav-underline {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--color-accent);
+  view-transition-name: nav-underline;
+}
+
+::view-transition-group(nav-underline) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+/* Fill the group, so the bar keeps its 2px height while its width changes */
+::view-transition-old(nav-underline),
+::view-transition-new(nav-underline) {
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(nav-underline),
+  ::view-transition-old(nav-underline),
+  ::view-transition-new(nav-underline) {
+    animation: none !important;
+  }
 }
