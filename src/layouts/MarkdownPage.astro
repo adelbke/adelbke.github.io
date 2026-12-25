@@ -64,54 +64,6 @@ const { Content } = page;
   </main>
 </BaseLayout>
 
-<script>
-  // Scroll-spy: mark the TOC links of the section currently in view.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
-  if (links.length > 0) {
-    const ids = [...new Set(links.map((link) => link.hash.slice(1)))];
-    const headings = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    const update = () => {
-      const threshold = window.innerHeight / 4;
-      let current = headings[0]?.id;
-      for (const heading of headings) {
-        if (heading.getBoundingClientRect().top <= threshold) current = heading.id;
-      }
-      // At the bottom of the page the last sections may never reach the threshold.
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      if (atBottom && headings.length > 0) current = headings[headings.length - 1].id;
-      for (const link of links) {
-        link.setAttribute("aria-current", String(link.hash === `#${current}`));
-      }
-    };
-
-    let scheduled = false;
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (scheduled) return;
-        scheduled = true;
-        requestAnimationFrame(() => {
-          scheduled = false;
-          update();
-        });
-      },
-      { passive: true },
-    );
-    update();
-
-    // Close the collapsible menu after picking a section.
-    for (const menu of document.querySelectorAll<HTMLDetailsElement>("[data-toc-menu]")) {
-      menu.addEventListener("click", (event) => {
-        if ((event.target as Element).closest("a")) menu.open = false;
-      });
-    }
-  }
-</script>
-
 <style>
   @reference "../styles/global.css";
 
